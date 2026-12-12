@@ -34,8 +34,8 @@
 <h1 class="f">Women Flower Embroidered Round Neck Comfy Long Tail Wedding Dress</h1>
 <div class="price"><span class="now f">$63.99</span></div>
 <div class="rts" style="background:#f3eee1;color:#7a6a4f">Made to order — ships in 8–12 business days</div>
-<div class="opt"><label>Color</label><div class="swatch"><button type="button">White</button></div></div>
-<div class="opt"><label>Size</label><div class="swatch"><button type="button" class="on">XS</button><button type="button">S</button><button type="button">M</button><button type="button">L</button></div></div>
+<div class="opt"><label>Color</label><div class="swatch" data-group="color"><button type="button" class="on" onclick="pick(this)">White</button></div></div>
+<div class="opt"><label>Size</label><div class="swatch" data-group="size"><button type="button" class="on" onclick="pick(this)">XS</button><button type="button" onclick="pick(this)">S</button><button type="button" onclick="pick(this)">M</button><button type="button" onclick="pick(this)">L</button></div></div>
 <div class="addrow">
 <div class="qty"><button type="button" onclick="qc(-1)">–</button><span id="qv">1</span><button type="button" onclick="qc(1)">+</button></div>
 <button class="add" onclick="addBag()">Add to Bag — $63.99</button>
@@ -65,7 +65,10 @@
 <script>
 function qc(d){var e=document.getElementById('qv');var v=Math.max(1,parseInt(e.textContent)+d);e.textContent=v;}
 function setMain(src){document.getElementById('mainimg').src=src;}
-function addBag(){try{var c=JSON.parse(localStorage.getItem('jp_cart')||'[]');c.push({sku:'TC-women-flower-embroidered-round-neck-comf-e61582',title:'Women Flower Embroidered Round Neck Comfy Long Tail Wedding Dress',price:63.99,qty:parseInt(document.getElementById('qv').textContent),img:'https://i.sears.com/s/i/mp/36381/prod_4961809426'});localStorage.setItem('jp_cart',JSON.stringify(c));document.querySelectorAll('.cart-count').forEach(function(x){x.textContent=c.length});alert('Added to your bag');}catch(e){}}
-try{var c=JSON.parse(localStorage.getItem('jp_cart')||'[]');document.querySelectorAll('.cart-count').forEach(function(x){x.textContent=c.length});}catch(e){}
+function pick(btn){var box=btn.parentNode;var bs=box.getElementsByTagName('button');for(var i=0;i<bs.length;i++){bs[i].classList.remove('on');}btn.classList.add('on');}
+function sel(g){var b=document.querySelector('.swatch[data-group="'+g+'"] button.on');return b?b.textContent.trim():'';}
+function cartCount(c){var n=0;c.forEach(function(i){n+=(i.qty||1);});document.querySelectorAll('.cart-count').forEach(function(x){x.textContent=n;});}
+function addBag(){try{var color=sel('color'),size=sel('size');var variant=[color,size].filter(Boolean).join(' / ');var c=JSON.parse(localStorage.getItem('jp_cart')||'[]');var qty=parseInt(document.getElementById('qv').textContent)||1;c.push({sku:'TC-women-flower-embroidered-round-neck-comf-e61582',title:'Women Flower Embroidered Round Neck Comfy Long Tail Wedding Dress',price:63.99,qty:qty,color:color,size:size,variant:variant,img:'https://i.sears.com/s/i/mp/36381/prod_4961809426'});localStorage.setItem('jp_cart',JSON.stringify(c));cartCount(c);var btn=document.querySelector('.add');if(btn){var t=btn.getAttribute('data-label')||btn.textContent;btn.setAttribute('data-label',t);btn.textContent='Added ✓';btn.disabled=true;setTimeout(function(){btn.textContent=t;btn.disabled=false;},1500);}}catch(e){}}
+try{var c=JSON.parse(localStorage.getItem('jp_cart')||'[]');cartCount(c);}catch(e){}
 </script>
 </body></html>
