@@ -5,18 +5,19 @@
    pages re-skin automatically; values are the mauve system.
    =========================================================== */
 :root{
-  --cream:#f7f3ee;      /* page background */
-  --paper:#fffdfb;      /* header / cards / alt sections */
-  --ink:#2b2420;        /* body text */
-  --green:#8a5968;      /* PRIMARY accent (buttons, links) */
-  --green-d:#6c4352;    /* accent hover / dark */
-  --terra:#a9707d;      /* dusty-rose eyebrow accent */
-  --mauve:#7d4b5a;      /* deep plum (announcement / promo) */
-  --sand:#efe4da;       /* soft tile / band background */
-  --gold:#b89b74;
-  --muted:#938880;      /* muted text */
-  --line:#e7ddd5;       /* hairlines / borders */
-  --sale:#b23a48;       /* sale red */
+  /* Monochrome Atelier — warm ivory + near-black + champagne gold */
+  --cream:#f3f0ea;      /* page background (warm ivory) */
+  --paper:#ffffff;      /* header / cards / alt sections */
+  --ink:#16150f;        /* body text (near-black) */
+  --green:#1b1a16;      /* PRIMARY accent (buttons, links) — charcoal */
+  --green-d:#000000;    /* accent hover — pure black */
+  --terra:#a07d3c;      /* champagne-gold eyebrow accent */
+  --mauve:#16150f;      /* announcement / promo — black bar */
+  --sand:#e9e3d6;       /* soft tile / band background */
+  --gold:#a07d3c;
+  --muted:#8c857a;      /* muted text */
+  --line:#e2dacb;       /* hairlines / borders */
+  --sale:#9a3b32;       /* sale red */
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
